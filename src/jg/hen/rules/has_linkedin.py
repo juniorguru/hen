@@ -14,10 +14,9 @@ async def has_linkedin(
     for account in social_accounts:
         if account.provider == "linkedin":
             return (Status.DONE, f"LinkedIn máš vyplněný: {account.url}")
-    if website_url := user.blog:
-        if "linkedin.com" in website_url:
-            return (
-                Status.WARNING,
-                f"LinkedIn máš vyplněný: {website_url}, ale je uložený v políčku pro osobní webovku, ne v políčku přímo pro sociální sítě.",
-            )
+    if (website_url := user.blog) and "linkedin.com" in website_url:
+        return (
+            Status.WARNING,
+            f"LinkedIn máš vyplněný: {website_url}, ale je uložený v políčku pro osobní webovku, ne v políčku přímo pro sociální sítě.",
+        )
     return (Status.ERROR, "Doplň si odkaz na svůj LinkedIn profil.")

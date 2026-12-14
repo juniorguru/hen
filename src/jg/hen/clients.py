@@ -1,5 +1,5 @@
+from collections.abc import Callable, Coroutine
 from functools import wraps
-from typing import Callable, Coroutine
 
 import httpx2
 from githubkit import GitHub

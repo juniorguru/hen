@@ -3,8 +3,9 @@ import hashlib
 import json
 import logging
 import shutil
+from collections.abc import Callable, Coroutine
 from pathlib import Path
-from typing import Any, Callable, Coroutine, TypeVar
+from typing import Any, TypeVar
 
 from githubkit import Response
 from slugify import slugify

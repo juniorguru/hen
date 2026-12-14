@@ -28,12 +28,16 @@ async def has_old_repo_archived(
     if context.repo.archived:
         return (
             Status.DONE,
-            f"Repozitář {context.repo.html_url} je celkem starý (poslední změna {pushed_on:%-d.%-m.%Y}). "
-            "Je dobře, že je archivovaný.",
+            (
+                f"Repozitář {context.repo.html_url} je celkem starý (poslední změna {pushed_on:%-d.%-m.%Y}). "
+                "Je dobře, že je archivovaný."
+            ),
         )
     else:
         return (
             Status.WARNING,
-            f"Na repozitáři {context.repo.html_url} se naposledy pracovalo {pushed_on:%-d.%-m.%Y}. "
-            "Možná by šlo repozitář archivovat.",
+            (
+                f"Na repozitáři {context.repo.html_url} se naposledy pracovalo {pushed_on:%-d.%-m.%Y}. "
+                "Možná by šlo repozitář archivovat."
+            ),
         )

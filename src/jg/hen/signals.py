@@ -1,9 +1,10 @@
 import logging
 import pkgutil
+from collections.abc import Callable, Coroutine
 from functools import wraps
 from importlib import import_module
 from pprint import pformat
-from typing import Any, Callable, Concatenate, Coroutine, ParamSpec
+from typing import Any, Concatenate, ParamSpec
 
 import blinker
 

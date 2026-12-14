@@ -29,7 +29,7 @@ async def fetch_demo(
         return await _fetch_demo(http, homepage_url)
     except httpx2.HTTPStatusError as e:
         return e.response
-    except Exception as e:
+    except Exception as e:  # noqa: BLE001 any failure is a result the rules report on
         return e
 
 
